@@ -1,0 +1,250 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Контейнер (сетка ровно по 3 в ряд) */
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* Карточка товара */
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Картинки внутри карточек (тот самый width="100%" из JS) */
+.card img {
+    width: 100% !important;
+    height: 180px !important;
+    object-fit: contain !important;
+    margin-bottom: 15px;
+}
+
+/* Текст внутри карточки */
+.card h1 {
+    font-size: 1.2rem;
+    color: #222;
+    margin-bottom: 5px;
+}
+
+.card h3 {
+    font-size: 0.9rem;
+    color: #777;
+    font-weight: normal;
+    margin-bottom: 8px;
+}
+
+/* Цена (второй h3) */
+.card h3:nth-of-type(2) {
+    font-size: 1.3rem;
+    color: #e63946;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Кнопка "Купить" */
+.card button {
+    background-color: #333;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s;
+    margin-top: auto;
+}
+
+.card button:hover {
+    background-color: #555;
+}
+
+/* Главная и О нас (чтобы не растягивались на весь экран) */
+.general, .about {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.general img, .about img {
+    max-width: 100%;
+    height: auto;
+    max-height: 400px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+/* Адаптив: на экранах поменьше делаем по 2, на телефонах по 1 */
+@media (max-width: 900px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+/* 1. Центрируем шапку, чтобы она не сдвигала контент */
+header {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 20px;
+}
+
+/* 2. Центрируем контейнер с товарами */
+.container {
+    margin: 0 auto !important; /* Принудительно ставим по центру */
+    justify-content: center;   /* Для подстраховки */
+}
+
+/* 3. Красиво оформляем подвал (Футер) */
+footer {
+    background-color: #333;    /* Темный фон как у шапки */
+    color: #fff;
+    padding: 20px;
+    margin-top: 50px;          /* Отступ от товаров */
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;       /* Центрируем текст */
+    gap: 15px;                 /* Расстояние между строками */
+}
+
+/* Стили для кнопок в футере */
+.foot-nav {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.foot-nav button {
+    background: transparent;
+    border: 1px solid #777;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.foot-nav button:hover {
+    background: #fff;
+    color: #333;
+}
+
+/* Стили для иконок соцсетей */
+.contacts {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.contacts img {
+    border-radius: 50%; /* Делаем иконки круглыми */
+    transition: transform 0.3s;
+}
+
+.contacts img:hover {
+    transform: scale(1.1);
+}
+/* 1. Убираем белое пространство снизу */
+body {
+    /* Делаем так, чтобы body занимал минимум всю высоту экрана */
+    min-height: 100vh; 
+    display: flex;
+    flex-direction: column;
+}
+
+/* Растягиваем основной контент на всё доступное пространство, 
+   чтобы футер прижимался к самому низу */
+#chaCha {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+/* 2. Делаем карточки чуть больше */
+.container {
+    max-width: 1350px !important; /* Увеличиваем максимальную ширину контейнера (было 1200) */
+    gap: 25px !important;         /* Чуть увеличиваем расстояние между карточками */
+}
+
+.card {
+    padding: 25px !important;     /* Делаем внутренние отступы карточки больше */
+}
+
+/* Увеличиваем размер картинок внутри карточек */
+.card img {
+    height: 220px !important;     /* Было 180px, стало 220px */
+    max-width: 90% !important;    /* Картинка не будет прилипать к краям */
+}
+/* 1. Делаем фон всей страницы черным (как футер), а контентную часть - светлой */
+body {
+    background-color: #333 !important; /* Черный фон снизу */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Обертка, куда рендерится весь сайт (#chaCha) */
+#chaCha {
+    display: flex;
+    flex-direction: column;
+    flex: 1; /* Растягивает контент */
+    background-color: #f8f9fa; /* Светлый фон для самой страницы */
+    padding-bottom: 20px;      /* Небольшой отступ перед черным низом */
+}
+
+/* 2. Еще больше увеличиваем контейнер и карточки */
+.container {
+    max-width: 1500px !important; /* Увеличили максимальную ширину (было 1350) */
+    gap: 30px !important;         /* Расстояние между карточками больше */
+}
+
+.card {
+    padding: 30px !important;     /* Внутренние отступы больше */
+    border-radius: 16px !important; /* Чуть более круглые углы */
+}
+
+/* 3. Увеличиваем картинки и шрифты */
+.card img {
+    height: 260px !important;     /* Картинки еще крупнее (было 220) */
+    max-width: 95% !important;
+    margin-bottom: 20px !important;
+}
+

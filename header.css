@@ -1,0 +1,57 @@
+header {
+    display: flex;
+    justify-content: space-between; /* Логотип слева, меню справа */
+    align-items: center; /* Выравнивание по вертикали по центру */
+    padding: 15px 40px; /* Отступы внутри шапки */
+    background-color: #333; /* Темный фон (можно поменять на свой) */
+    color: white;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Легкая тень снизу */
+}
+
+/* Стили для блока с логотипом */
+.logo {
+    display: flex;
+    align-items: center; /* Картинка и текст на одной линии */
+    gap: 15px; /* Расстояние между котом и надписью */
+}
+
+/* Ограничиваем кота! */
+.logo img {
+    width: 60px; /* Размер картинки (можешь поменять) */
+    height: 60px; /* Делаем квадратной */
+    border-radius: 50%; /* Делаем кота круглым (если хочешь) */
+    object-fit: cover; /* Чтобы кот не сплющивался */
+    border: 2px solid #fff; /* Белая рамка вокруг кота */
+}
+
+/* Стили для заголовка Cat */
+.logo h1 {
+    margin: 0;
+    font-size: 24px;
+    font-family: Arial, sans-serif;
+    letter-spacing: 1px;
+}
+
+/* Стили для блока с кнопками */
+.nav {
+    display: flex;
+    gap: 15px; /* Расстояние между кнопками */
+}
+
+/* Стили для самих кнопок */
+.nav button {
+    padding: 10px 20px;
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease; /* Плавная анимация при наведении */
+}
+
+/* Эффект при наведении на кнопку */
+.nav button:hover {
+    background-color: white;
+    color: #333;
+}
